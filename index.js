@@ -13,6 +13,8 @@ app.listen(3000, () => {
 
 
 app.set('view engine', 'ejs')
+app.use(express.json())
+app.use(express.urlencoded({extended: false}))
 
 
 
@@ -32,32 +34,32 @@ app.get('/', (req, res) => {
 });
 
 
-app.get('/about', (req, res) => {
-    res.redirect(301, 'https://securitytalent.net')
-})
+// app.get('/about', (req, res) => {
+//     res.redirect(301, 'https://securitytalent.net')
+// })
 
 
 // app.get('/about', (req, res) => {
 //     res.redirect('/user')
 // })
-app.get('/user', (req, res) => {
-    res.render('user')
-})
+// app.get('/user', (req, res) => {
+//     res.render('user')
+// })
 
 
 // app.get('/download', (req, res) => {
 //     res.download(__dirname, 'test.txt', 'document.txt');
 // });
 
-app.get('/download', (req, res) => {
-    res.sendFile(path.join(__dirname, 'test.txt'));
-});
+// app.get('/download', (req, res) => {
+//     res.sendFile(path.join(__dirname, 'test.txt'));
+// });
 
 
-app.get('/end', (req, res) => {
-    res.write("this tis Test")
-    res.end()
-})
+// app.get('/end', (req, res) => {
+//     res.write("this tis Test")
+//     res.end()
+// })
 
 // app.get('/errer', (req, res) => {
 //     res.sendStatus(200)
@@ -69,12 +71,12 @@ app.get('/end', (req, res) => {
 
 // })
 
-app.get('/check', (req, res) => {
-    res.set('custon-header', 'password')
-    console.log(res.get('custon-header'))
+// app.get('/check', (req, res) => {
+//     res.set('custon-header', 'password')
+//     console.log(res.get('custon-header'))
 
-    res.send('Custom Header set')
-})
+//     res.send('Custom Header set')
+// })
 
 
 
@@ -144,11 +146,22 @@ app.get('/check', (req, res) => {
 
 
 
+// ! ExpressJS Request Properties & Methods   
+
+// app.post('/about', (req,res) => {
+//     res.send(req.body)
+// })
+
+// app.get('/about', (req,res) => {
+//     res.send(req.ip)
+// })
+
+app.get('/about', (req,res) => {
+    res.send(req.method)
+})
 
 
-
-
-
+// Time: 06 NO - 17: 00 
 
 
 
