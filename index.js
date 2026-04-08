@@ -156,12 +156,95 @@ app.get('/', (req, res) => {
 //     res.send(req.ip)
 // })
 
-app.get('/about', (req,res) => {
-    res.send(req.method)
-})
+// app.get('/about', (req,res) => {
+//     res.send(req.method)
+// })
+
+// app.get('/about', (req,res) => {
+//     res.send(req.method)
+// })
+
+// app.get('/about', (req,res) => {
+//     res.send(req.path)
+// })
+
+// app.get('/about', (req,res) => {
+//     res.send(req.protocol)
+// })
+
+// app.get('/about', (req,res) => {
+//     res.send(req.secure)
+// })
 
 
-// Time: 06 NO - 17: 00 
+// app.get('/about', (req,res) => {
+//     res.send(req.route)
+// })
+
+// app.get('/about/:id', (req,res) => {
+//     res.send(req.route)
+// })
+
+
+// app.get('/about/:id', (req,res) => {
+//     res.send(req.route)
+// })
+
+
+// app.get('/about/', (req,res) => {
+//     if(req.accepts('html')){
+//         res.send("<h1>Hello HTML</h1>")
+//     }
+//     else if(req.accepts('json')){
+//        res.send({massage: "Hello JSON"})
+//     }
+//     else if(req.accepts('xml')){
+//        res.send("<h1>Hello XML</h1>")
+//     }
+//     else if(req.accepts('xml')){
+//        res.send("<massage>Hello XML</massage>")
+//     }
+//     else{
+//         res.send("content type not supported")
+//     }
+// })
+
+
+// app.get('/about', (req, res) => {
+//     res.send(req.headers);
+// });
+
+// app.get('/about', (req, res) => {
+//     res.send(req.headers.host);
+// });
+
+
+// app.get('/about', (req, res) => {
+//     res.send(req.get("host"))
+// })
+
+
+
+app.post('/about', (req, res) => {
+    if (req.is('application/json')) {
+        res.send("You sent JSON data");
+    } 
+    else if (req.is('text/html')) {
+        res.send("You sent HTML data");
+    } 
+    else {
+        res.status(415).send("Unsupported Content-Type");
+    }
+});
+
+
+
+
+
+
+
+
+// Time: 07 NO 
 
 
 
